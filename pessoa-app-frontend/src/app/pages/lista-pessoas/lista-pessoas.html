@@ -1,0 +1,54 @@
+
+
+<app-tab-menu 
+    [pessoaSelecionada]="pessoaSelecionada"
+>
+</app-tab-menu>
+
+<p-table [value]="idosas"  selectionMode="single" [(selection)]="pessoaSelecionada" *ngIf="idosas && idosas.length > 0; else semDados" class="pessoas-table" dataKey="id">
+  <!-- Cabeçalho -->
+  <ng-template pTemplate="header" >
+    <tr>
+      <th>ID</th>
+      <th>Nome</th>
+      <th>Idade</th>
+    </tr>
+  </ng-template>
+
+  <!-- Corpo -->
+  <ng-template pTemplate="body"  let-idosa>
+    <tr  [pSelectableRow]="idosa">
+
+      <td>{{ idosa.id }}</td>
+      <td>{{ idosa.nome }}</td>
+      <td>{{ idosa.idade }}</td>
+    </tr>
+  </ng-template>
+</p-table>
+
+<!-- Texto de seleção -->
+<div class="mt-2">
+  <p *ngIf="pessoaSelecionada">
+    Selecionado: {{ pessoaSelecionada.nome }} ({{ pessoaSelecionada.idade }} anos)
+  </p>
+</div>
+<!-- Popup está aqui no pai -->
+<!-- -->
+<!-- Botões para abrir os modais -->
+<button pButton class="p-button-inserir" label="Novo +" icon="pi pi-plus" (click)="abrirNovo()"></button>
+<button pButton class="p-button-alterar" label="Editar" icon="pi pi-pencil" [disabled]="!pessoaSelecionada" (click)="abrirEditar()"></button>
+<button pButton class="p-button-excluir" label="deletar" icon="pi pi-pencil" [disabled]="!pessoaSelecionada" (click)="deletarSelecionada()"></button>
+<!-- Dialog de Inserir -->
+<p-dialog header="Inserir Dados" [(visible)]="displayNovo" [modal]="true" [style]="{width: '400px'}">
+  <app-inserir (salvou)="atualizarTabela()"></app-inserir>
+</p-dialog>
+
+<!-- Dialog de Alterar -->
+<p-dialog header="Alterar Dados" [(visible)]="displayEditar" [modal]="true" [style]="{width: '400px'}">
+  <app-alterar [idosa]="pessoaSelecionada|| undefined" (salvou)="atualizarTabela()"></app-alterar>
+</p-dialog>
+<!-- Template quando não há dados -->
+<ng-template #semDados>
+  <p>Nenhuma pessoa encontrada.</p>
+</ng-template>
+

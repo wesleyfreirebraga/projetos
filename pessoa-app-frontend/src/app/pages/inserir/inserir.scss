@@ -1,0 +1,59 @@
+.p-button-inserir {
+  background-color: #28a745 !important; /* verde */
+  border: none !important;
+  border-radius: 25px !important; /* bordas arredondadas */
+  color: #fff !important;
+  font-weight: bold;
+  padding: 0.6rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* espaço entre ícone e texto */
+}
+
+.p-button-inserir:hover {
+  background-color: #218838 !important; /* verde mais escuro no hover */
+}
+
+
+.inserir-card {
+    /* Fundo Sólido: Usa a cor de fundo do seu tema PrimeNG para eliminar a transparência */
+    background-color: var(--surface-card, #ffffff); 
+    
+    /* Borda e Sombra: Cria o visual de card/ficha moderna */
+    border: 1px solid var(--surface-border, #e0e0e0); /* Borda sutil */
+    border-radius: var(--border-radius, 8px); /* Bordas arredondadas */
+    
+    /* Sombra para profundidade */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+    
+    padding: 1.5rem; /* Espaçamento interno (padding) */
+}
+
+/* 2. Melhorias nos Campos de Input (Visual mais limpo) */
+/* Sobrescreve o p-field para dar mais espaço */
+.p-field {
+    margin-bottom: 1.25rem; 
+}
+
+/* 3. Estilo para os Inputs */
+/* Garante que os inputs se destaquem e tenham um bom efeito de foco */
+:host ::ng-deep .p-inputtext:focus {
+    border-color: var(--primary-color, #1e88e5); 
+    box-shadow: 0 0 0 0.2rem var(--primary-color-lighter); 
+    outline: none;
+}
+
+/* 4. Estilização do Rodapé de Botões */
+.botoes-rodape {
+    display: flex;
+    justify-content: flex-end; /* Alinha os botões à direita */
+    gap: 0.75rem; /* Espaçamento entre os botões */
+    padding-top: 1rem;
+    border-top: 1px solid var(--surface-d, #f0f0f0); /* Linha divisória acima dos botões */
+    margin-top: 1rem;
+}
+
+/* Sobrescrever o botão de cancelar p-button-text */
+.botoes-rodape .p-button-text {
+    color: var(--text-color-secondary) !important;
+}

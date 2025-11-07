@@ -1,0 +1,97 @@
+.p-button-inserir {
+  background-color: #28a745 !important;
+  border: none !important;
+  border-radius: 25px !important;
+  color: #fff !important;
+  font-weight: bold;
+  padding: 0.6rem 1.2rem;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.p-button-inserir .p-button-label {
+  display: inline !important;  /* garante que o label apareça */
+  color: #fff !important;
+}
+
+.p-button-alterar {
+  background-color: #007bff; /* Azul padrão corporativo */
+  border: none;
+  border-radius: 6px; /* Bordas levemente arredondadas */
+  color: #ffffff; /* Texto branco */
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.p-button-alterar:hover {
+  background-color: #0056b3; /* Azul mais escuro no hover */
+  transform: translateY(-2px); /* Pequeno efeito de "elevar" */
+}
+
+.p-button-alterar:disabled {
+  background-color: #b0c4de; /* Azul claro quando desabilitado */
+  cursor: not-allowed;
+}
+
+.p-button-excluir {
+  background-color: #dc3545; /* Vermelho padrão corporativo */
+  border: none;
+  border-radius: 6px;
+  color: #ffffff; /* Texto branco */
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.p-button-excluir:hover {
+  background-color: #a71d2a; /* Vermelho mais escuro no hover */
+  transform: translateY(-2px);
+}
+
+.p-button-excluir:disabled {
+  background-color: #f5b7b1; /* Vermelho claro quando desabilitado */
+  cursor: not-allowed;
+}
+
+/* ===== Estilo corporativo para tabela PrimeNG ===== */
+.pessoas-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+}
+
+/* Cabeçalho */
+.pessoas-table thead th {
+  background-color: #f4f4f4; /* Cinza claro corporativo */
+  font-weight: 600;
+  text-align: left;
+  padding: 10px;
+  border-bottom: 2px solid #ddd;
+}
+
+/* Linhas alternadas (efeito zebra) */
+.pessoas-table tbody tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+/* Células */
+.pessoas-table tbody td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+}
+
+/* Hover nas linhas */
+.pessoas-table tbody tr:hover {
+  background-color: #e6f7ff; /* Azul claro de destaque */
+  cursor: pointer;
+}
+
+/* Linha selecionada */
+.pessoas-table .p-selectable-row.p-highlight {
+  background-color: #1890ff !important; /* Azul corporativo */
+  color: white !important;
+}

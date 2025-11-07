@@ -1,0 +1,29 @@
+<div class="p-fluid">
+  <div class="p-field">
+    <label for="nome">Nome</label>
+    <input id="nome" type="text" pInputText [(ngModel)]="nome" />
+  </div>
+
+  <div class="p-field">
+    <label for="idade">Idade</label>
+    <input id="idade" type="number" pInputText [(ngModel)]="idade" />
+  </div>
+
+  <div class="p-mt-3">
+    <button 
+      pButton 
+      label="Cancelar" 
+      icon="pi pi-times" 
+      (click)="fecharDialog()" 
+      class="p-button-text">
+    </button>
+
+    <button
+      pButton
+      [label]="isEditMode ? 'Alterar' : 'Salvar'"
+      [icon]="isEditMode ? 'pi pi-pencil' : 'pi pi-check'"
+      (click)="salvar()"
+      [disabled]="!nome || !idade">
+    </button>
+  </div>
+</div>

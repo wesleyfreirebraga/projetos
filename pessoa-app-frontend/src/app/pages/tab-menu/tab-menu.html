@@ -1,0 +1,30 @@
+<div *ngIf="pessoaSelecionada" class="detalhes-container p-mt-4">
+    
+    <h3>Detalhes: {{ pessoaSelecionada.nome }}</h3>
+    
+    <p-tabView>
+        
+        <p-tabPanel header="Dados Principais" leftIcon="pi pi-user">
+            <div class="p-field">
+                <label>nome</label>
+                <p>{{ pessoaSelecionada.id }}</p>
+            </div>
+            </p-tabPanel>
+
+        <p-tabPanel header="Contatos Telefônicos" leftIcon="pi pi-phone">
+            <ul *ngIf="pessoaSelecionada.contatos && pessoaSelecionada.contatos.length > 0">
+                <li *ngFor="let contato of pessoaSelecionada.contatos">
+                    {{ contato.tipo }}: {{ contato.numero }}
+                </li>
+            </ul>
+            <p *ngIf="!pessoaSelecionada.contatos || pessoaSelecionada.contatos.length === 0">
+                Nenhum contato cadastrado.
+            </p>
+        </p-tabPanel>
+
+    </p-tabView>
+
+</div>
+<div *ngIf="!pessoaSelecionada" class="p-text-center p-mt-4">
+    <p>Selecione uma pessoa na tabela acima para ver os detalhes e contatos.</p>
+</div>

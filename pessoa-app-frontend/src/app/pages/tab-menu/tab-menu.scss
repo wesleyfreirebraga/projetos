@@ -1,0 +1,41 @@
+/* ARQUIVO: tab-menu.scss */
+
+/* 1. Resetar o estilo de "borda inferior" padrão do PrimeNG */
+:host ::ng-deep .p-tabview .p-tabview-nav {
+    border: none; /* Remove a borda inferior cinza */
+    gap: 1.5rem; /* Aumenta a distância entre as abas (1.5rem é um bom espaçamento) */
+}
+
+/* 2. Aplicar o estilo de "ficha" (borda e fundo) nas abas */
+:host ::ng-deep .p-tabview .p-tabview-nav .p-tabview-header {
+    /* Dar forma de ficha (borda arredondada no topo) */
+    border: 1px solid var(--surface-d); /* Cor da borda: cinza claro do PrimeNG */
+    border-bottom: none; /* Remove a borda inferior para dar a sensação de ficha */
+    border-radius: 6px 6px 0 0; /* Borda arredondada no topo */
+    padding: 0; /* Remove padding padrão para controlar melhor o link interno */
+    margin-bottom: -1px; /* TRUQUE: Puxa para cima para esconder a borda do painel */
+}
+
+/* 3. Estilizando o link/conteúdo da aba (p-tabview-nav-link) */
+:host ::ng-deep .p-tabview .p-tabview-nav .p-tabview-header .p-tabview-nav-link {
+    padding: 0.75rem 1.25rem; /* Espaçamento interno da aba (aumenta o tamanho) */
+    background: var(--surface-c); /* Cor de fundo para abas não selecionadas (cinza claro) */
+    border-radius: inherit; /* Herda o arredondamento */
+    color: var(--text-color-secondary); /* Cor do texto (cinza) */
+    transition: background-color 0.2s;
+}
+
+/* 4. Estilo de Destaque para a Aba Selecionada (Foco) */
+:host ::ng-deep .p-tabview .p-tabview-nav .p-highlight .p-tabview-nav-link {
+    /* COR DE DESTAQUE: Substitua '--primary-color' pela cor principal do seu tema */
+    background: var(--surface-0) !important; /* Fundo branco ou mais claro */
+    color: var(--primary-color) !important; /* Cor do texto principal */
+    border-color: var(--primary-color) !important; /* Borda lateral com a cor de destaque */
+    font-weight: 600; /* Deixa o texto em negrito */
+}
+
+/* 5. Ajuste da Borda do Painel de Conteúdo */
+:host ::ng-deep .p-tabview .p-tabview-panels {
+    padding-top: 0;
+    border: 1px solid var(--surface-d); /* Borda ao redor de todo o conteúdo */
+}
